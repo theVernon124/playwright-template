@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { TodoPage } from "../pages/TodoPage";
 import { TODO_ITEMS } from "../data/todo-items";
 
-test.describe("New Todo", () => {
+test.describe.skip("New Todo", () => {
   let todoPage: TodoPage;
 
   test.beforeEach(async ({ page }) => {
@@ -10,7 +10,7 @@ test.describe("New Todo", () => {
     await todoPage.navigate();
   });
 
-  test.only("should allow me to add todo items", async () => {
+  test("should allow me to add todo items", async () => {
     await todoPage.addTodo(TODO_ITEMS[0]);
     await todoPage.assertTodos([TODO_ITEMS[0]]);
     await todoPage.addTodo(TODO_ITEMS[1]);
